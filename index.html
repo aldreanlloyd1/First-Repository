@@ -1,0 +1,292 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Mockup</title>
+    <style>
+        @import url('https://fonts.googleapis.com/css2?family=Montserrat:wght@400;700;800&family=Open+Sans:wght@400;600&display=swap');
+
+        :root {
+            --navy: #001f3f;
+            --blue-accent: #003366;
+            --yellow: #f1c40f;
+            --white: #ffffff;
+            --light-gray: #f8f9fa;
+        }
+
+        * {
+            box-sizing: border-box;
+            margin: 0;
+            padding: 0;
+        }
+
+        body {
+            font-family: 'Open Sans', sans-serif;
+            background-color: var(--white);
+            color: #333;
+            overflow-x: hidden;
+        }
+
+        header {
+            background-color: var(--navy);
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            padding: 20px 8%;
+            position: fixed;
+            width: 100%;
+            top: 0;
+            z-index: 1000;
+        }
+
+        .logo {
+            color: var(--yellow);
+            font-family: 'Montserrat', sans-serif;
+            font-weight: 800;
+            font-size: 1.5rem;
+            letter-spacing: 1px;
+        }
+
+        .logo span { color: white; }
+
+        nav ul {
+            display: flex;
+            list-style: none;
+            gap: 25px;
+        }
+
+        nav a {
+            color: white;
+            text-decoration: none;
+            font-size: 0.8rem;
+            font-weight: 700;
+            text-transform: uppercase;
+            transition: color 0.3s;
+        }
+
+        nav a:hover { color: yellow; }
+
+        
+        .hero {
+            position: relative; 
+            height: 90vh;
+            width: 100%;
+            display: flex;
+            align-items: center;
+            padding: 0 8%;
+            margin-top: 60px;
+            overflow: hidden;
+        }
+
+        
+        .hero-bg-img {
+            position: absolute;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            object-fit: cover; 
+            object-position: center;
+            z-index: -2; 
+        }
+
+        .hero-overlay {
+            position: absolute;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            background: rgba(255, 255, 255, 0.6); 
+            z-index: -1; 
+        }
+
+        .hero-content {
+            max-width: 600px;
+            z-index: 10;
+        }
+
+        .hero-content h1 {
+            font-family: 'Montserrat', sans-serif;
+            font-weight: 800;
+            font-size: 3.5rem;
+            line-height: 1.1;
+            color: var(--blue-accent);
+            text-transform: uppercase;
+            margin-bottom: 20px;
+        }
+
+        .hero-content h1 span { color: yellow; }
+
+        .hero-content p {
+            font-size: 1rem;
+            color: #444;
+            margin-bottom: 30px;
+            line-height: 1.6;
+        }
+
+        .btn-group {
+            display: flex;
+            gap: 15px;
+        }
+
+        .btn {
+            padding: 12px 30px;
+            border: none;
+            font-weight: 700;
+            text-transform: uppercase;
+            cursor: pointer;
+            transition: 0.3s;
+        }
+
+        .btn-dark { background: var(--navy); color: white; }
+        .btn-blue { background: var(--blue-accent); color: white; }
+        .btn:hover { opacity: 0.9; transform: translateY(-2px); }
+
+        
+        .features-container {
+            max-width: 1100px;
+            margin: -100px auto 50px; 
+            padding: 0 20px;
+            position: relative;
+            z-index: 20;
+        }
+
+        .features-grid {
+            display: grid;
+            grid-template-columns: repeat(3, 1fr);
+            padding: 10px;
+            box-shadow: 0 15px 40px rgba(0,0,0,0.1);
+            margin-bottom: 80px;
+        }
+
+        .feature-card {
+            padding: 100px 30px;
+            text-align: left;
+            background: linear-gradient(rgba(0, 31, 63, 0.85), rgba(0, 31, 63, 0.85));
+            background-size: cover;
+            color: white;
+            border: 2px solid white;
+        }
+
+        .feature-card h4 {
+            color: var(--yellow);
+            font-family: 'Montserrat', sans-serif;
+            margin-bottom: 10px;
+        }
+
+        
+        .footer {
+            display: flex;
+            flex-wrap: wrap;
+            gap: 20px;
+            align-items: flex-start;
+            padding-bottom: 100px;
+        }
+
+        .footer h1 {
+            flex: 1 1 100%;
+            font-family: 'Montserrat', sans-serif;
+            color: var(--navy);
+            font-size: 2rem;
+            margin-bottom: 20px;
+        }
+
+        .paragraph {
+            flex: 5;
+        }
+
+        .paragraph p {
+            margin-bottom: 25px;
+            color: #666;
+            line-height: 1.7;
+        }
+
+        .social {
+            float: left;
+            flex: 10;
+            margin-right: 20px;
+            margin-bottom: 15px;
+            width: 200px;
+        }
+
+        .social img {
+
+            width: 100%;
+            height: auto;
+
+        }
+
+        @media (max-width: 768px) {
+            .hero-content h1 { font-size: 2.5rem; }
+            .features-grid { grid-template-columns: 1fr; }
+            .footer { flex-direction: column; }
+            nav { display: none; }
+        }
+    </style>
+</head>
+<body>
+
+    <header>
+        <div class="logo">BE<span>ADVICES</span></div>
+        <nav>
+            <ul>
+                <li><a href="#">Home</a></li>
+                <li><a href="#">About</a></li>
+                <li><a href="#">Services</a></li>
+                <li><a href="#">Portfolio</a></li>
+                <li><a href="#">News</a></li>
+                <li><a href="#">Contact</a></li>
+            </ul>
+        </nav>
+    </header>
+
+    <section class="hero">
+        <img src="prof.jpg" alt="Profile Background" class="hero-bg-img">
+        
+        <div class="hero-overlay"></div>
+
+        <div class="hero-content">
+            <h1>The <span>Expert</span> Growe Financial Advice</h1>
+            <p>Lorem, ipsum dolor sit amet consectetur adipisicing elit. Quae provident quibusdam, quisquam ex nihil quaerat </p>
+            <div class="btn-group">
+                <button class="btn btn-dark">Get Started Now</button>
+                <button class="btn btn-blue">Learn More</button>
+            </div>
+        </div>
+    </section>
+
+    <div class="features-container">
+        <div class="features-grid">
+            <div class="feature-card">
+                <h4>We Innovate</h4>
+                <p>We believe that specialization is the key element to the success.</p>
+            </div>
+            <div class="feature-card">
+                <h4>Performance</h4>
+                <p>We believe that specialization is the key element to the success.</p>
+            </div>
+            <div class="feature-card">
+                <h4>A Full Service</h4>
+                <p>We believe that specialization is the key element to the success.</p>
+            </div>
+        </div>
+
+        <div class="footer">
+            <h1>WE have 15 years Experience & <br>
+            WE provide best solution to <br>grow your business</h1>
+            
+            <div class="paragraph">
+                <p>Lorem ipsum dolor sit amet consectetur adipisicing elit. Assumenda labore animi voluptate cumque omnis deserunt beatae quam odio dolor architecto error sapiente provident iure similique nam temporibus quidem.</p>
+                <p>Lorem ipsum dolor sit, amet consectetur adipisicing elit. In temporibus sit nemo ut, quam laborum placeat porro expedita cumque consequuntur, aliquid quod! Omnis nulla veritatis qui, soluta officia nesciunt est.</p>
+                <p>Lorem, ipsum dolor sit amet consectetur adipisicing elit. Repellendus expedita, a eveniet nesciunt id sunt labore autem iusto molestias quasi aut cum blanditiis.</p>
+            </div>
+
+            <div class="social">
+                <img src="PICTURE.png" alt="girl">
+            </div>
+        </div>
+    </div>
+
+</body>
+</html>
